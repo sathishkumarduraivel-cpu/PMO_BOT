@@ -10,9 +10,9 @@ class PMOAgentOrchestrator:
     def __init__(self):
         # Initialize Integrations with placeholder credentials
         self.m365 = M365GraphClient(
-            client_id=os.getenv("AZURE_CLIENT_ID", "mock_id"),
-            client_secret=os.getenv("AZURE_CLIENT_SECRET", "mock_secret"),
-            tenant_id=os.getenv("AZURE_TENANT_ID", "mock_tenant")
+            client_id=os.getenv("AZURE_CLIENT_ID"),
+            client_secret=os.getenv("AZURE_CLIENT_SECRET"),
+            tenant_id=os.getenv("AZURE_TENANT_ID")
         )
         self.pbi = PowerBIClient(access_token="mock_token")
         

@@ -5,14 +5,21 @@ class M365GraphClient:
     def __init__(self, client_id, client_secret, tenant_id):
         self.client_id = client_id
         self.tenant_id = tenant_id
-        self.authority = f"https://login.microsoftonline.com/{tenant_id}"
-        self.app = msal.ConfidentialClientApplication(
-            self.client_id, 
-            authority=self.authority,
-            client_credential=client_secret
-        )
+        self.app = None
+        if client_id and client_secret and tenant_id:
+            authority = f"https://login.microsoftonline.com/{tenant_id}"
+            self.app = msal.ConfidentialClientApplication(
+                client_id,
+                authority=authority,
+                client_credential=client_secret
+            )
 
     def get_token(self):
+        if self.app is None:
+            raise RuntimeError(
+                "Microsoft 365 integration is not configured. Set "
+                "AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, and AZURE_TENANT_ID."
+            )
         result = self.app.acquire_token_for_client(scopes=["https://graph.microsoft.com/.default"])
         if "access_token" in result:
             return result["access_token"]
