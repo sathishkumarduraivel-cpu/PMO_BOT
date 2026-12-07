@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Typography, Card, CardContent, TextField, Button, Box, Paper } from '@mui/material';
 import axios from 'axios';
 
+const API_URL = process.env.REACT_APP_API_URL || '';
+
 function AgentChat() {
   const [query, setQuery] = useState('');
   const [chatHistory, setChatHistory] = useState([]);
@@ -13,7 +15,7 @@ function AgentChat() {
     setChatHistory(prev => [...prev, userMsg]);
     
     try {
-      const res = await axios.post('http://localhost:5000/api/chat', { query });
+      const res = await axios.post(`${API_URL}/api/chat`, { query });
       const botMsg = { sender: 'PMO Bot', text: res.data.response };
       setChatHistory(prev => [...prev, botMsg]);
     } catch (err) {
